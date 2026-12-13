@@ -66,7 +66,6 @@ def predict(text: str):
         seen.add(wid)
         word_labels[wid] = model.config.id2label[preds[idx]]
 
-    # Merge B-/I- tags into entity spans
     spans, current = [], None
     for word, label in zip(words, word_labels):
         if label == "O":
@@ -99,7 +98,14 @@ with gr.Blocks(title="Arabic NER with AraBERT", css=CSS) as demo:
     out = gr.HighlightedText(label="Entities", elem_classes="rtl", show_legend=True)
     tbl = gr.Dataframe(headers=["Entity", "Type"], label="Extracted entities", interactive=False)
     gr.Examples(
-        examples=[["زار الرئيس الأمريكي جامعة بيرزيت في فلسطين"]],
+        examples=[
+            ["سافر محمد إلى لندن لحضور مؤتمر في جامعة أكسفورد"],
+            ["افتتح البنك الأهلي المصري فرعا جديدا في الإسكندرية عام 2020"],
+            ["فاز المنتخب المصري على المنتخب المغربي في بطولة كأس الأمم الإفريقية"],
+            ["التقى وزير الخارجية المصري بنظيره الفرنسي في باريس يوم الخميس"],
+            ["بلغ سعر الدولار الأمريكي خمسين جنيها مصريا في السوق"],
+            ["تحررت غزة من الاحتلال، وأعادوا بناء فلسطين."],
+        ],
         inputs=inp,
     )
     btn.click(predict, inp, [out, tbl])
