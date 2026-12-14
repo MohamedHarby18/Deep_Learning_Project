@@ -1,3 +1,8 @@
 gradio
 transformers
 torch
+seqeval
+datasets
+accelerate
+matplotlib
+numpy
